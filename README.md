@@ -60,7 +60,7 @@ After successful internal testing and realizing that many schools and regions st
 ### 💻 Wide Compatibility
 
 - **From Windows XP to Windows 11** - NXT:Scratch runs on every Windows version released in the past two decades.
-- #### Verified Support (Until Win11 24H2):
+- #### Verified Support (Until Win11 26H2):
 | Windows Version | Year | Status |
 |----------------|------|--------|
 | Windows XP | 2001 | ✅ Tested |
@@ -68,7 +68,7 @@ After successful internal testing and realizing that many schools and regions st
 | Windows 7 | 2009 | ✅ Tested |
 | Windows 8/8.1 | 2012 | ✅ Tested |
 | Windows 10 | 2015 | ✅ Tested |
-| Windows 11 | 2021 | ✅ Tested |
+| Windows 11 | 2021-Now | ✅ Tested |
 
 ![Testing result](https://github.com/user-attachments/assets/a8dd3d4d-0cbc-45a9-9efe-c7888948fb5e)
 
@@ -146,7 +146,7 @@ var I18N_LANG_DISPLAY = {
 
 The internationalization files are packaged in `package.nw`, which can be extracted and repackaged using 7-Zip. Keep each file at its original location in the archive. Adding translations to this repository does not update an already installed application; they must also be included in its `package.nw`.
 
-When adding or reviewing a locale, use the English dictionaries as the key reference, translate every entry, and preserve placeholders such as `%1`, `%2`, literal percent signs, and line breaks. Review the NXT-specific motor, sensor, display, and sound terms as well as the standard Scratch blocks. The German and French standard block messages are adapted from Scratch Blocks, with NXT-specific additions and wording corrections; the source reference is in `scratch_msgs.js` and its license is in [licenses/scratch-blocks.txt](licenses/scratch-blocks.txt).
+When adding or reviewing a locale, use the English dictionaries as the key reference, translate every entry, and preserve placeholders such as `%1`, `%2`, literal percent signs, and line breaks. Review the NXT-specific motor, sensor, display, and sound terms as well as the standard Scratch blocks.
 
 To submit translations for inclusion in the official version:
 
