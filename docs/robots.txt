@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://a10036gt.github.io/NXT-Scratch/sitemap.xml

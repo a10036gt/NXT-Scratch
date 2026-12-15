@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  /* Pick the page language before first paint: ?lang= → saved choice → browser languages → English */
+  (function () {
+    var pick = null;
+    try { var q = new URLSearchParams(location.search).get('lang'); if (q) pick = /^zh/i.test(q) ? 'zh-Hant' : 'en'; } catch (e) {}
+    if (!pick) { try { pick = localStorage.getItem('nxts-lang'); } catch (e) {} }
+    if (pick !== 'en' && pick !== 'zh-Hant') {
+      pick = 'en';
+      var l = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+      for (var i = 0; i < l.length; i++) {
+        var v = String(l[i]).toLowerCase();
+        if (v.indexOf('zh') === 0) { pick = 'zh-Hant'; break; }
+        if (v.indexOf('en') === 0) break;
+      }
+    }
+    document.documentElement.lang = pick;
+  })();
+</script>
+<title>NXT:Scratch – Scratch Programming for LEGO® MINDSTORMS® NXT</title>
+<meta name="description" content="Free Scratch-style block programming for LEGO® MINDSTORMS® NXT. Generates NXC code live and downloads programs over USB or Bluetooth. Runs on Windows XP to Windows 11.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="Anthony Hsu">
+<meta name="theme-color" content="#f28c1e">
+<meta name="color-scheme" content="light">
+<!-- Optional: <meta name="google-site-verification" content="YOUR_TOKEN"> -->
+<link rel="canonical" href="https://a10036gt.github.io/NXT-Scratch/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NXT:Scratch">
+<meta property="og:title" content="NXT:Scratch – Scratch Programming for LEGO® MINDSTORMS® NXT">
+<meta property="og:description" content="Free Scratch-style block programming for LEGO® MINDSTORMS® NXT. Generates NXC code live and downloads programs over USB or Bluetooth. Runs on Windows XP to Windows 11.">
+<meta property="og:url" content="https://a10036gt.github.io/NXT-Scratch/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:image" content="https://a10036gt.github.io/NXT-Scratch/assets/img/og-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NXT:Scratch – Scratch-style block programming for LEGO MINDSTORMS NXT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NXT:Scratch – Scratch Programming for LEGO® MINDSTORMS® NXT">
+<meta name="twitter:description" content="Free Scratch-style block programming for LEGO® MINDSTORMS® NXT. Generates NXC code live and downloads programs over USB or Bluetooth. Runs on Windows XP to Windows 11.">
+<meta name="twitter:image" content="https://a10036gt.github.io/NXT-Scratch/assets/img/og-en.jpg">
+<meta name="twitter:image:alt" content="NXT:Scratch – Scratch-style block programming for LEGO MINDSTORMS NXT">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap"></noscript>
+<link rel="dns-prefetch" href="https://api.github.com">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://a10036gt.github.io/NXT-Scratch/#website",
+   "url": "https://a10036gt.github.io/NXT-Scratch/",
+   "name": "NXT:Scratch",
+   "inLanguage": [
+    "en",
+    "zh-TW"
+   ],
+   "publisher": {
+    "@id": "https://a10036gt.github.io/NXT-Scratch/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://a10036gt.github.io/NXT-Scratch/#webpage",
+   "url": "https://a10036gt.github.io/NXT-Scratch/",
+   "name": "NXT:Scratch – Scratch Programming for LEGO® MINDSTORMS® NXT",
+   "description": "Free Scratch-style block programming for LEGO® MINDSTORMS® NXT. Generates NXC code live and downloads programs over USB or Bluetooth. Runs on Windows XP to Windows 11.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://a10036gt.github.io/NXT-Scratch/#website"
+   },
+   "about": {
+    "@id": "https://a10036gt.github.io/NXT-Scratch/#software"
+   },
+   "primaryImageOfPage": "https://a10036gt.github.io/NXT-Scratch/assets/img/og-en.jpg",
+   "dateModified": "2026-12-15"
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://a10036gt.github.io/NXT-Scratch/#software",
+   "name": "NXT:Scratch",
+   "alternateName": [
+    "NXT Scratch",
+    "NXTScratch"
+   ],
+   "description": "Free Scratch-style block programming for LEGO® MINDSTORMS® NXT. Generates NXC code live and downloads programs over USB or Bluetooth. Runs on Windows XP to Windows 11.",
+   "applicationCategory": "EducationalApplication",
+   "applicationSubCategory": "Robotics programming",
+   "operatingSystem": "Windows XP, Windows Vista, Windows 7, Windows 8, Windows 8.1, Windows 10, Windows 11",
+   "softwareVersion": "1.4",
+   "downloadUrl": "https://github.com/a10036gt/NXT-Scratch/releases/latest",
+   "installUrl": "https://github.com/a10036gt/NXT-Scratch/releases/latest",
+   "softwareRequirements": "LEGO MINDSTORMS NXT 1.0 or 2.0; NXT USB driver for USB connections",
+   "image": "https://a10036gt.github.io/NXT-Scratch/assets/img/icon-512.png",
+   "screenshot": [
+    "https://a10036gt.github.io/NXT-Scratch/assets/img/hero-en.webp",
+    "https://a10036gt.github.io/NXT-Scratch/assets/img/hero-zh.webp"
+   ],
+   "featureList": [
+    "Scratch-style block editor",
+    "Real-time NXC code generation",
+    "Download and run over USB or Bluetooth",
+    "NXT status, rename, file manager and screen capture",
+    "Six interface languages",
+    "Sample robot building instructions",
+    "Extends the service life of existing NXT kits and older Windows computers"
+   ],
+   "inLanguage": [
+    "zh-TW",
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr"
+   ],
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   },
+   "author": {
+    "@id": "https://a10036gt.github.io/NXT-Scratch/#author"
+   },
+   "publisher": {
+    "@id": "https://a10036gt.github.io/NXT-Scratch/#org"
+   },
+   "license": "https://github.com/a10036gt/NXT-Scratch/blob/main/LICENSE",
+   "url": "https://a10036gt.github.io/NXT-Scratch/",
+   "sameAs": [
+    "https://github.com/a10036gt/NXT-Scratch"
+   ],
+   "keywords": "LEGO NXT, MINDSTORMS NXT, Scratch, NXT programming, NXC, block programming, robotics education, Windows 11, sustainability, ESG, e-waste reduction, hardware reuse, SDG 4, SDG 12"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://a10036gt.github.io/NXT-Scratch/#author",
+   "name": "Anthony Hsu",
+   "url": "https://github.com/a10036gt",
+   "affiliation": {
+    "@id": "https://a10036gt.github.io/NXT-Scratch/#org"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://a10036gt.github.io/NXT-Scratch/#org",
+   "name": "OFDL Robotics Lab",
+   "url": "https://a10036gt.github.io/NXT-Scratch/",
+   "logo": "https://a10036gt.github.io/NXT-Scratch/assets/img/icon-512.png"
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://a10036gt.github.io/NXT-Scratch/#faq",
+   "inLanguage": "en",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is NXT:Scratch free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. NXT:Scratch is freeware. It may be used free of charge with LEGO® NXT 1.0 and NXT 2.0 hardware for personal, educational and commercial purposes, as described in the license."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which versions of Windows are supported?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Windows XP, Vista, 7, 8/8.1, 10 and 11. Testing currently covers releases up to Windows 11 26H2. The application is distributed as a Windows installer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work with the original NXT 1.0 set?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Both NXT 1.0 and NXT 2.0 bricks are supported; NXT 2.0 is recommended."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does the computer connect to the NXT brick?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Over USB or Bluetooth, selected in the NXT Status panel. USB requires the NXT USB driver, which the current installer sets up automatically; installing the LEGO EV3 Lab software is another way to obtain it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is it different from NXT-G or BricxCC?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NXT-G uses LabVIEW-style dataflow programming and BricxCC is a text-based NXC editor. NXT:Scratch provides Scratch-style blocks for beginners, converts them to NXC automatically, and compiles them with the NBC/NXC compiler from the BricxCC project."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can students see the code generated from their blocks?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The NXC code panel shows the generated source and updates as blocks are edited, which supports the transition from blocks to text-based programming."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which interface languages are available?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Traditional Chinese, Čeština, Deutsch, English, Español and Français. Additional languages can be contributed through the translation files."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does NXT:Scratch relate to sustainability and ESG?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It lets schools keep using NXT kits and older computers they already own, extending the service life of that equipment and reducing electronic waste. Because it is free, multilingual and runs on older Windows versions, it also lowers the cost of teaching programming for schools with limited budgets. It has been downloaded in more than 20 countries and regions. This supports UN Sustainable Development Goals 4 (Quality Education) and 12 (Responsible Consumption and Production)."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+
+<style>
+  :root{
+    --ink:#1d2026; --ink-2:#454b56; --ink-3:#5d6470; --orange-text:#b45309;
+    --paper:#f5f3ef; --card:#ffffff; --line:#e3dfd7;
+    --orange:#f28c1e; --orange-d:#d27411;
+    --b-event:#ffbf00; --b-control:#ffab19; --b-motion:#4c97ff; --b-move:#ff66cc;
+    --b-sound:#cf63cf; --b-looks:#9966ff; --b-sense:#5cb1d6; --b-op:#59c059;
+    --radius:18px;
+    --font:"Nunito","Noto Sans TC",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0; font-family:var(--font); color:var(--ink); background:var(--paper); line-height:1.65; -webkit-font-smoothing:antialiased;
+       background-image:radial-gradient(circle at 1px 1px, rgba(29,32,38,.065) 1.5px, transparent 0); background-size:22px 22px}
+  a{color:inherit}
+  img{max-width:100%; display:block; height:auto}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 24px}
+  code{font-family:var(--mono); font-size:.88em; background:#ece8e1; padding:1px 6px; border-radius:5px}
+
+  /* nav */
+  nav{position:sticky; top:0; z-index:20; background:rgba(245,243,239,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex; align-items:center; gap:20px; height:64px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:900; font-size:20px; text-decoration:none; letter-spacing:-.01em}
+  .brand img{width:34px; height:34px; border-radius:8px}
+  .brand b{color:var(--orange)}
+  .navlinks{display:flex; gap:22px; margin-left:auto; font-weight:700; font-size:15px}
+  .navlinks a{text-decoration:none; color:var(--ink-2)}
+  .navlinks a:hover{color:var(--ink)}
+  .lang{display:flex; border:2px solid var(--ink); border-radius:999px; overflow:hidden; font-weight:800; font-size:13px; flex:none}
+  .lang button{all:unset; cursor:pointer; padding:5px 12px}
+  .lang button[aria-pressed="true"]{background:var(--ink); color:#fff}
+  .lang button:focus-visible{outline:3px solid var(--orange); outline-offset:-3px}
+
+  /* language switching (default English; Chinese shown when <html lang="zh-Hant">) */
+  [data-l="zh"]{display:none}
+  html[lang="zh-Hant"] [data-l="en"]{display:none}
+  html[lang="zh-Hant"] [data-l="zh"]{display:revert}
+  html[lang="zh-Hant"] img[data-l="zh"]{display:block}
+
+  /* buttons */
+  .btn{display:inline-flex; align-items:center; gap:10px; font-weight:800; font-size:17px; text-decoration:none; padding:14px 24px; border-radius:14px; border:2px solid var(--ink); transition:transform .12s, box-shadow .12s; color:var(--ink)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--orange); color:var(--ink); border-color:var(--ink); box-shadow:0 5px 0 var(--ink)}
+  .btn-primary:hover{box-shadow:0 7px 0 var(--ink)}
+  .btn-ghost{background:#fff; box-shadow:0 5px 0 var(--ink)}
+  .btn-ghost:hover{box-shadow:0 7px 0 var(--ink)}
+  .btn svg{width:20px; height:20px; flex:none}
+
+  /* hero */
+  .hero{padding:64px 0 24px; text-align:center}
+  .hero-icon{width:112px; height:112px; margin:0 auto 22px; border-radius:26px; box-shadow:0 10px 30px rgba(242,140,30,.28)}
+  .eyebrow{display:inline-flex; gap:8px; align-items:center; font-weight:800; font-size:13px; letter-spacing:.08em; text-transform:uppercase; background:var(--ink); color:#fff; padding:6px 14px; border-radius:999px}
+  .eyebrow i{width:8px; height:8px; border-radius:50%; background:var(--orange); display:inline-block}
+  h1{font-size:clamp(46px,7vw,86px); line-height:1; margin:18px 0 16px; font-weight:900; letter-spacing:-.03em}
+  h1 .colon{color:var(--orange)}
+  .lede{font-size:20px; color:var(--ink-2); max-width:34em; margin:0 auto 30px; text-wrap:balance}
+  .cta{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-bottom:20px}
+  .meta{display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:center; font-size:14px; font-weight:700; color:var(--ink-3)}
+  .meta span::before{content:"✓ "; color:var(--orange-text)}
+  .window{margin:52px auto 0; max-width:1120px; border:2px solid var(--ink); border-radius:16px; overflow:hidden; background:#fff; box-shadow:12px 12px 0 var(--ink); text-align:left}
+  .window-bar{display:flex; align-items:center; gap:10px; padding:9px 14px; border-bottom:2px solid var(--ink); background:#e7e9ec; font-size:13px; font-weight:800}
+  .window-bar img{width:18px; height:18px; border-radius:4px}
+  .window-bar .ctrl{margin-left:auto; display:flex; gap:12px; color:var(--ink-2); font-weight:900; letter-spacing:.1em}
+  .caption{font-size:13px; color:var(--ink-3); margin:22px auto 0; max-width:60em}
+
+  /* CEEO */
+  .ceeo{margin-top:56px}
+  .ceeo .card{display:flex; gap:22px; align-items:center; background:var(--ink); color:#fff; border-radius:var(--radius); padding:24px 30px}
+  .ceeo .seal{flex:none; width:58px; height:58px; border-radius:50%; background:var(--orange); display:grid; place-items:center}
+  .ceeo .seal svg{width:30px; height:30px}
+  .ceeo p{margin:0; color:#cfd3da}
+  .ceeo strong{color:#fff}
+  .ceeo a{color:#ffd29a; font-weight:800}
+
+  /* sections */
+  section{padding:88px 0}
+  .kicker{font-weight:900; font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--orange-text)}
+  h2{font-size:clamp(30px,3.8vw,44px); line-height:1.12; margin:8px 0 16px; font-weight:900; letter-spacing:-.02em}
+  .sub{font-size:18px; color:var(--ink-2); max-width:44em; margin:0}
+
+  /* background */
+  .story{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center}
+  .story .prose p{margin:0 0 16px; font-size:17px; color:var(--ink-2)}
+  .story .prose strong{color:var(--ink)}
+  .compare{display:grid; gap:12px; margin-top:8px}
+  .compare .row{display:grid; grid-template-columns:120px 1fr; gap:16px; align-items:center; background:var(--card); border:2px solid var(--line); border-radius:14px; padding:14px 18px; font-weight:700}
+  .compare .row.me{border-color:var(--ink)}
+  .tag{justify-self:start; font-size:12px; font-weight:900; padding:4px 10px; border-radius:999px; color:var(--ink)}
+  .tag.dark{color:#fff}
+  .banner{margin-top:24px; border-radius:14px; overflow:hidden; border:2px solid var(--ink)}
+
+  /* features */
+  .grid{display:grid; grid-template-columns:repeat(6,1fr); gap:20px; margin-top:44px}
+  .feat{grid-column:span 2; background:var(--card); border:2px solid var(--ink); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column}
+  .feat.w3{grid-column:span 3}
+  .feat.w4{grid-column:span 4}
+  .feat .pic{background:#eef0f3; border-bottom:2px solid var(--ink); display:flex; align-items:center; justify-content:center; overflow:hidden}
+  .feat .pic img{width:100%}
+  .feat .pic.contain{padding:18px}
+  .feat .pic.contain img{border-radius:8px; box-shadow:0 4px 18px rgba(0,0,0,.12)}
+  .feat .body{padding:22px 24px 24px}
+  .feat .chip{display:inline-block; width:36px; height:10px; border-radius:6px; margin-bottom:12px}
+  .feat h3{margin:0 0 8px; font-size:20px; font-weight:900}
+  .feat p{margin:0 0 10px; color:var(--ink-2)}
+  .feat ul{margin:0; padding-left:18px; color:var(--ink-2)}
+  .feat li{margin:3px 0}
+  .kbd{font-family:var(--mono); font-size:12px; border:1.5px solid var(--ink-3); border-bottom-width:3px; border-radius:6px; padding:0 6px; background:#fff; color:var(--ink)}
+
+  /* hardware */
+  .hw{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px}
+  .hw > span{display:inline-flex; align-items:center; gap:8px; background:var(--card); border:2px solid var(--ink); border-radius:999px; padding:7px 16px; font-weight:800; font-size:14px}
+  .hw i{width:12px; height:12px; border-radius:50%; display:inline-block}
+
+  /* compat */
+  .compat{background:var(--ink); color:#fff}
+  .compat .sub{color:#b8bec8}
+  .compat .kicker{color:#ffb35c}
+  .os{display:grid; grid-template-columns:repeat(6,1fr); gap:16px; margin-top:44px}
+  .os div{background:#272b33; border:1px solid #3a3f49; border-radius:16px; padding:20px 12px 16px; text-align:center}
+  .os img{width:76px; height:76px; margin:0 auto 12px; border-radius:14px; background:#fff; padding:6px}
+  .os b{display:block; font-size:16px}
+  .os small{display:block; font-family:var(--mono); color:#8f96a3; font-size:12px}
+  .os em{display:inline-block; margin-top:8px; font-style:normal; font-size:12px; font-weight:800; color:#9be29b}
+  .compat .note{margin-top:28px; color:#ffd29a; font-weight:700; font-size:18px}
+  .compat .shot{margin-top:30px; border:2px solid #fff; border-radius:16px; overflow:hidden; box-shadow:10px 10px 0 var(--orange)}
+
+  /* sustainability (ESG) */
+  .esg{background:#eaf4ec; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink)}
+  .esg .kicker{color:#1f6f3a}
+  .cycle{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:40px; background:var(--card); border:2px solid var(--ink); border-radius:var(--radius); overflow:hidden}
+  .cycle > div{padding:20px 22px; position:relative; border-right:2px dashed var(--line)}
+  .cycle > div:last-child{border-right:none; background:#d7eedc}
+  .cycle small{display:block; font-family:var(--mono); font-size:12px; color:var(--ink-3); font-weight:600}
+  .cycle b{display:block; font-size:17px; margin:2px 0 4px}
+  .cycle span{color:var(--ink-2); font-size:14px}
+  .cycle > div:not(:last-child)::after{content:"→"; position:absolute; right:-13px; top:50%; transform:translateY(-50%); width:24px; height:24px; border-radius:50%; background:var(--ink); color:#fff; font-size:13px; font-weight:900; display:grid; place-items:center; z-index:1}
+  .pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:24px}
+  .pillar{background:var(--card); border:2px solid var(--ink); border-radius:var(--radius); padding:24px 24px 26px}
+  .pillar .letter{display:inline-grid; place-items:center; width:44px; height:44px; border-radius:12px; font-weight:900; font-size:22px; color:#fff; margin-bottom:14px}
+  .pillar h3{margin:0 0 8px; font-size:20px; font-weight:900}
+  .pillar p{margin:0; color:var(--ink-2)}
+  .reach{margin-top:24px; background:var(--card); border:2px solid var(--ink); border-radius:var(--radius); padding:26px 28px}
+  .reach-head{display:flex; gap:22px; align-items:center; margin-bottom:20px}
+  .reach .big{flex:none; font-size:56px; font-weight:900; line-height:1; color:#1f6f3a}
+  .reach .big span{color:var(--orange-text)}
+  .reach h3{margin:0 0 4px; font-size:20px; font-weight:900}
+  .reach-head p{margin:0; color:var(--ink-3); font-size:14px}
+  .regions{display:grid; grid-template-columns:2fr 1fr 1fr; gap:18px 24px}
+  .rg h4{margin:0 0 8px; font-size:13px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px}
+  .chips > span{background:#eaf4ec; border:1.5px solid #b9dcc3; border-radius:999px; padding:4px 12px; font-weight:700; font-size:14px}
+  .esg-foot{display:grid; grid-template-columns:1.3fr .7fr; gap:20px; margin-top:24px; align-items:stretch}
+  .stat{background:var(--ink); color:#fff; border-radius:var(--radius); padding:26px 28px}
+  .stat .num{font-size:clamp(34px,4vw,46px); font-weight:900; line-height:1; color:#8fe0a6}
+  .stat p{margin:10px 0 0; color:#cfd3da}
+  .stat a{color:#ffd29a; font-weight:700}
+  .sdg{background:var(--card); border:2px solid var(--ink); border-radius:var(--radius); padding:22px 24px; display:flex; flex-direction:column; gap:10px; justify-content:center}
+  .sdg h3{margin:0 0 4px; font-size:15px; font-weight:900; letter-spacing:.02em; color:var(--ink-3)}
+  .sdg > span{display:flex; align-items:center; gap:10px; font-weight:800}
+  .sdg i{flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:8px; color:#fff; font-style:normal; font-weight:900; font-size:15px}
+
+  /* sample robot */
+  .robot{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center}
+  .robot .img{background:#fff; border:2px solid var(--ink); border-radius:var(--radius); overflow:hidden; box-shadow:10px 10px 0 var(--ink)}
+  .robot ul{margin:18px 0 0; padding-left:20px; color:var(--ink-2); font-size:17px}
+  .robot li{margin:6px 0}
+
+  /* download */
+  .dl{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:40px}
+  .panel{background:var(--card); border:2px solid var(--ink); border-radius:var(--radius); padding:28px}
+  .panel h3{margin:0 0 14px; font-size:20px; font-weight:900}
+  .req{list-style:none; margin:0; padding:0}
+  .req li{display:grid; grid-template-columns:150px 1fr; gap:12px; padding:10px 0; border-bottom:1px dashed var(--line)}
+  .req li:last-child{border:none}
+  .req b{color:var(--ink-3); font-size:14px}
+  .steps{counter-reset:s; list-style:none; margin:0; padding:0}
+  .steps li{counter-increment:s; position:relative; padding:8px 0 8px 46px; font-weight:600}
+  .steps li::before{content:counter(s); position:absolute; left:0; top:7px; width:32px; height:32px; border-radius:8px; background:var(--b-motion); color:#fff; display:grid; place-items:center; font-weight:900}
+  .dl-cta{margin-top:28px; display:flex; gap:14px 18px; flex-wrap:wrap; align-items:center}
+  .btn .ver{font-family:var(--mono); font-size:13px; font-weight:600; background:rgba(0,0,0,.16); padding:2px 8px; border-radius:6px}
+  .btn .ver:empty{display:none}
+  .faq{display:grid; gap:12px; margin-top:36px}
+  .faq details{background:var(--card); border:2px solid var(--ink); border-radius:14px; padding:0 22px}
+  .faq summary{cursor:pointer; list-style:none; padding:18px 0; font-weight:800; font-size:17px; display:flex; justify-content:space-between; gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+"; font-weight:900; color:var(--orange); font-size:22px; line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{margin:0 0 18px; color:var(--ink-2)}
+  .relinfo{margin:0; font-size:14px; color:var(--ink-3); font-weight:600}
+
+  /* quick start */
+  .qs{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:44px; align-items:start}
+  .qs .panel{position:relative; padding:0; overflow:hidden}
+  .qs .panel .pic{border-bottom:2px solid var(--ink); background:#eef0f3}
+  .qs .panel .txt{padding:24px 26px 26px}
+  .qs .num{display:inline-block; background:var(--orange); color:var(--ink); font-weight:900; padding:3px 12px; border-radius:8px; margin-right:8px}
+  .qs ol{margin:10px 0 0; padding-left:20px; color:var(--ink-2)}
+  .qs li{margin:4px 0}
+
+  /* contribute */
+  .contrib{display:grid; grid-template-columns:.95fr 1.05fr; gap:44px; align-items:center}
+  pre.code{margin:0; font-family:var(--mono); font-size:13.5px; line-height:1.7; color:#d6dae2; background:#2b2f36; border-radius:14px; padding:20px 22px; overflow:auto; border:2px solid var(--ink)}
+  .code .k{color:#ffab19} .code .s{color:#ff9fb3} .code .c{color:#a3aab6; font-style:italic}
+  .pills{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+  .pill{background:var(--card); border:2px solid var(--ink); border-radius:999px; padding:7px 16px; font-weight:800; font-size:14px}
+
+  /* support */
+  .support .card{background:var(--orange); color:var(--ink); border:2px solid var(--ink); border-radius:24px; padding:44px 48px; box-shadow:10px 10px 0 var(--ink); display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center}
+  .support h2{color:var(--ink); margin-top:0}
+  .support p{margin:0; font-size:18px; color:var(--ink)}
+
+  footer{padding:48px 0 60px; font-size:14px; color:var(--ink-3); border-top:1px solid var(--line)}
+  footer .wrap{display:grid; grid-template-columns:1fr 1fr; gap:32px}
+  footer .ftitle{margin:0 0 8px; color:var(--ink); font-size:15px; font-weight:800; display:flex; align-items:center; gap:8px}
+  footer .ftitle img{width:22px; height:22px; border-radius:5px}
+  footer p{margin:0 0 8px}
+  footer a{color:var(--ink-2); font-weight:700}
+
+  @media (max-width: 960px){
+    .story, .robot, .dl, .qs, .contrib, footer .wrap, .support .card{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr}
+    .feat, .feat.w3, .feat.w4{grid-column:auto}
+    .os{grid-template-columns:repeat(3,1fr)}
+    .cycle{grid-template-columns:1fr}
+    .cycle > div{border-right:none; border-bottom:2px dashed var(--line)}
+    .cycle > div:last-child{border-bottom:none}
+    .cycle > div:not(:last-child)::after{content:"↓"; right:auto; left:50%; top:auto; bottom:-13px; transform:translateX(-50%)}
+    .pillars, .esg-foot, .regions{grid-template-columns:1fr}
+    .reach-head{flex-direction:column; align-items:flex-start; gap:10px}
+    .navlinks{display:none}
+    .lang{margin-left:auto}
+    .support .card{padding:32px}
+    .req li{grid-template-columns:1fr; gap:2px}
+    .story{gap:32px}
+    .compare .row{grid-template-columns:1fr; gap:8px; padding:14px 16px}
+  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/img/favicon-64.png" alt=""><span>NXT<b>:</b>Scratch</span></a>
+    <div class="navlinks">
+      <a href="#features"><span data-l="en">Features</span><span data-l="zh">功能</span></a>
+      <a href="#compat"><span data-l="en">Compatibility</span><span data-l="zh">相容性</span></a>
+      <a href="#sustainability"><span data-l="en">Sustainability</span><span data-l="zh">永續</span></a>
+      <a href="#download"><span data-l="en">Download</span><span data-l="zh">下載</span></a>
+      <a href="#start"><span data-l="en">Getting started</span><span data-l="zh">快速入門</span></a>
+      <a href="#faq"><span data-l="en">FAQ</span><span data-l="zh">常見問題</span></a>
+      <a href="https://github.com/a10036gt/NXT-Scratch">GitHub</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / 語言">
+      <button type="button" data-set="en" lang="en">EN</button>
+      <button type="button" data-set="zh-Hant" lang="zh-Hant">中文</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section class="hero" id="top" aria-labelledby="page-title">
+  <div class="wrap">
+    <img class="hero-icon" src="assets/img/icon-224.webp" alt="" width="112" height="112">
+    <span class="eyebrow"><i></i><span data-l="en">Freeware for LEGO® MINDSTORMS® NXT</span><span data-l="zh">LEGO® MINDSTORMS® NXT 免費軟體</span></span>
+    <h1 id="page-title">NXT<span class="colon">:</span>Scratch</h1>
+    <p class="lede">
+      <span data-l="en">Scratch-style block programming for LEGO® MINDSTORMS® NXT, with live NXC code. Give your old NXT a new lease on life!</span>
+      <span data-l="zh">LEGO® MINDSTORMS® NXT 的 Scratch 風格積木程式環境，即時產生 NXC 程式碼。為你的老 NXT 賦予新生！</span>
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" data-latest href="https://github.com/a10036gt/NXT-Scratch/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        <span data-l="en">Download for Windows</span><span data-l="zh">下載 Windows 版</span>
+        <span class="ver" data-ver></span>
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/a10036gt/NXT-Scratch">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 00-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 015.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0012 .5z"/></svg>
+        <span data-l="en">Source &amp; issues</span><span data-l="zh">GitHub 專案頁</span>
+      </a>
+    </div>
+    <div class="meta">
+      <span data-l="en">Free of charge</span><span data-l="zh">免費使用</span>
+      <span>Windows XP – 11</span>
+      <span data-l="en">NXT 1.0 / 2.0</span><span data-l="zh">支援 NXT 1.0 / 2.0</span>
+      <span data-l="en">USB &amp; Bluetooth</span><span data-l="zh">USB 與藍牙連線</span>
+      <span data-l="en">Extends hardware life</span><span data-l="zh">延長設備使用壽命</span>
+      <span data-l="en">Used in 20+ countries &amp; regions</span><span data-l="zh">20+ 國家與地區使用</span>
+    </div>
+
+    <div class="window">
+      <div class="window-bar"><img src="assets/img/favicon-64.png" alt=""><span>NXT:Scratch</span><span class="ctrl" aria-hidden="true">— ☐ ✕</span></div>
+      <img data-l="en" src="assets/img/hero-en.webp" srcset="assets/img/hero-en-800.webp 800w, assets/img/hero-en.webp 1600w" sizes="(max-width: 1160px) 100vw, 1120px" fetchpriority="high" decoding="async" width="1600" height="900" alt="NXT:Scratch editor showing a LEGO NXT block program and the generated NXC code">
+      <img data-l="zh" src="assets/img/hero-zh.webp" srcset="assets/img/hero-zh-800.webp 800w, assets/img/hero-zh.webp 1600w" sizes="(max-width: 1160px) 100vw, 1120px" loading="lazy" decoding="async" width="1600" height="900" alt="NXT:Scratch 編輯畫面：LEGO NXT 積木程式與自動產生的 NXC 程式碼">
+    </div>
+    <p class="caption">
+      <span data-l="en">Screenshot of NXT:Scratch v1.4: an obstacle-avoidance program built from blocks, with the NXC code produced by the built-in generator.</span>
+      <span data-l="zh">NXT:Scratch v1.4 實際畫面：以積木組成的避障程式，右側為內建產生器輸出的 NXC 程式碼。</span>
+    </p>
+  </div>
+
+  <div class="wrap ceeo" style="text-align:left">
+    <div class="card">
+      <div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2L2 7v2h20V7L12 2zM4 11v7h3v-7H4zm6.5 0v7h3v-7h-3zM17 11v7h3v-7h-3zM2 20v2h20v-2H2z"/></svg></div>
+      <p data-l="en"><strong>Featured by Tufts University CEEO.</strong> NXT:Scratch is listed on <a href="https://www.engineeringwithbricks.com/platforms/nxt">Engineering with Bricks</a>, the robotics-education resource platform curated by the Tufts University Center for Engineering Education and Outreach.</p>
+      <p data-l="zh"><strong>獲美國塔夫茨大學 CEEO 收錄。</strong>NXT:Scratch 列於塔夫茨大學工程教育與推廣中心（Tufts University CEEO）所維護的機器人教育資源平台 <a href="https://www.engineeringwithbricks.com/platforms/nxt">Engineering with Bricks</a>。</p>
+    </div>
+  </div>
+</section>
+
+<section id="background">
+  <div class="wrap story">
+    <div>
+      <div class="kicker"><span data-l="en">Background</span><span data-l="zh">開發背景</span></div>
+      <h2><span data-l="en">Bringing NXT hardware into today's classroom</span><span data-l="zh">讓 NXT 重新接軌現今的程式教育</span></h2>
+      <div class="compare">
+        <div class="row"><span class="tag dark" style="background:#5d6470">NXT-G</span><span data-l="en">Dataflow (LabVIEW-style) programming, unfamiliar to most current students</span><span data-l="zh">LabVIEW 式資料流程設計，與學生現行的學習經驗落差較大</span></div>
+        <div class="row"><span class="tag" style="background:var(--b-control)">Scratch</span><span data-l="en">The block language students already learn in school</span><span data-l="zh">學生在校普遍使用的積木式程式語言</span></div>
+        <div class="row me"><span class="tag" style="background:var(--orange)">NXT:Scratch</span><span data-l="en">Scratch-style blocks compiled to NXC for the NXT brick</span><span data-l="zh">Scratch 風格積木，編譯為 NXC 並於 NXT 主機上執行</span></div>
+      </div>
+      <div class="banner"><img src="assets/img/banner.webp" srcset="assets/img/banner-700.webp 700w, assets/img/banner.webp 1375w" sizes="(max-width: 960px) 100vw, 530px" width="1375" height="479" alt="NXT x Scratch — LEGO® MINDSTORMS® NXT modernized" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="prose">
+      <div data-l="en">
+        <p>In 2025 OFDL Robotics Lab organized a district-wide robotics camp for elementary students. It coincided with the WRO competition season, so the EV3 and SPIKE Prime sets were committed to team training, while a number of NXT kits remained available.</p>
+        <p><strong>The constraint:</strong> students today learn programming with Scratch, whereas NXT is supported mainly by NXT-G. EV3-G and Open Roberta are workable alternatives, but younger students consistently preferred a Scratch-style interface over LabVIEW- or Blockly-based tools.</p>
+        <p><strong>The approach:</strong> a Scratch-style programming environment built specifically for NXT, generating NXC code and using the established NBC/NXC toolchain for compilation and download.</p>
+        <p>After internal use proved successful, and given that many schools and regions still rely on NXT for teaching and competitions, the tool was released publicly for the education community.</p>
+      </div>
+      <div data-l="zh">
+        <p>2025 年，OFDL機器人社為學區內國小學生舉辦機器人營隊。由於時程與 WRO 賽季重疊，EV3 與 SPIKE Prime 套件需優先供選手訓練使用，而校內仍有一批可用的 NXT 套件。</p>
+        <p><strong>面臨的限制：</strong>現今學生多以 Scratch 學習程式設計，而 NXT 主要的開發工具仍是 NXT-G。EV3-G 與 Open Roberta 雖可使用，但年齡較小的學生明顯更適應 Scratch 風格的介面，而非 LabVIEW 或 Blockly 式的工具。</p>
+        <p><strong>解決方式：</strong>開發一套專為 NXT 設計的 Scratch 風格程式環境，將積木程式轉換為 NXC，並沿用成熟的 NBC/NXC 工具鏈完成編譯與下載。</p>
+        <p>經校內實際使用驗證後，考量仍有許多學校與地區在課程及競賽中使用 NXT，遂將此工具公開提供給教育社群使用。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top:8px">
+  <div class="wrap">
+    <div class="kicker"><span data-l="en">Features</span><span data-l="zh">功能</span></div>
+    <h2><span data-l="en">A complete NXT development workflow</span><span data-l="zh">完整的 NXT 程式開發流程</span></h2>
+    <p class="sub"><span data-l="en">From block editing to code generation, compilation and download, in a single application.</span><span data-l="zh">積木編輯、程式碼產生、編譯與下載，皆在同一套軟體中完成。</span></p>
+
+    <div class="grid">
+      <div class="feat w4">
+        <div class="pic">
+          <img data-l="en" src="assets/img/blocks-en.webp" srcset="assets/img/blocks-en-760.webp 760w, assets/img/blocks-en.webp 1100w" sizes="(max-width: 960px) 100vw, 740px" width="1100" height="744" alt="Block editor" loading="lazy" decoding="async">
+          <img data-l="zh" src="assets/img/blocks-zh.webp" srcset="assets/img/blocks-zh-760.webp 760w, assets/img/blocks-zh.webp 1100w" sizes="(max-width: 960px) 100vw, 740px" width="1100" height="744" alt="積木編輯器" loading="lazy" decoding="async">
+        </div>
+        <div class="body">
+          <span class="chip" style="background:var(--b-control)"></span>
+          <h3><span data-l="en">Scratch-style block editor</span><span data-l="zh">Scratch 風格積木編輯器</span></h3>
+          <p data-l="en">Built on Scratch Blocks, with an interface consistent with Scratch, EV3 Classroom and the SPIKE App. Blocks are organized into Motor, Movement, Display, Sound, Events, Control, Sensors, Operators, Variables and My Blocks.</p>
+          <p data-l="zh">以 Scratch Blocks 為基礎，操作方式與 Scratch、EV3 Classroom、SPIKE App 一致。積木分為運動、移動、外觀、聲音、事件、控制、偵測、運算、變數與自製積木等類別。</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="pic">
+          <img data-l="en" src="assets/img/status-en.webp" width="640" height="736" alt="NXT status panel" loading="lazy" decoding="async">
+          <img data-l="zh" src="assets/img/status-zh.webp" width="640" height="736" alt="NXT 狀態面板" loading="lazy" decoding="async">
+        </div>
+        <div class="body">
+          <span class="chip" style="background:var(--b-looks)"></span>
+          <h3><span data-l="en">Brick management</span><span data-l="zh">主機管理</span></h3>
+          <ul data-l="en">
+            <li>USB or Bluetooth connection</li>
+            <li>Brick name, battery, firmware and free memory</li>
+            <li>Rename, file manager and screen capture</li>
+          </ul>
+          <ul data-l="zh">
+            <li>支援 USB 與藍牙連線</li>
+            <li>顯示主機名稱、電池電壓、韌體版本與可用記憶體</li>
+            <li>主機重新命名、檔案管理與螢幕擷取</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feat w3">
+        <div class="pic contain" style="background:#2b2f36">
+<pre class="code" style="border:none; width:100%; padding:6px 4px; background:transparent">task main()
+{
+  start MoveMonitor;
+  SetSensorLowspeed(IN_4);
+  ShowIcon(1);
+  while(true)
+  {
+    if((SensorUS(IN_4) &lt; 25))
+    { ... }</pre>
+        </div>
+        <div class="body">
+          <span class="chip" style="background:var(--b-motion)"></span>
+          <h3><span data-l="en">Live NXC code view</span><span data-l="zh">即時 NXC 程式碼檢視</span></h3>
+          <p data-l="en">Every change to the blocks is reflected immediately in the generated NXC (Not eXactly C) source, which helps students move from block programming to text-based languages. <b>Download</b> and <b>Download and Run</b> compile and transfer the program in one step.</p>
+          <p data-l="zh">積木的任何修改都會即時反映在產生的 NXC（Not eXactly C）程式碼中，有助於學生從積木程式銜接到文字式程式語言。「下載」與「下載並執行」可一次完成編譯與傳輸。</p>
+        </div>
+      </div>
+      <div class="feat w3">
+        <div class="pic">
+          <img data-l="en" src="assets/img/lang-en.webp" width="900" height="417" alt="Language menu" loading="lazy" decoding="async">
+          <img data-l="zh" src="assets/img/lang-zh.webp" width="900" height="417" alt="語言選單" loading="lazy" decoding="async">
+        </div>
+        <div class="body">
+          <span class="chip" style="background:var(--b-sound)"></span>
+          <h3><span data-l="en">Multilingual interface</span><span data-l="zh">多語系介面</span></h3>
+          <p data-l="en">Available in six languages: Traditional Chinese, Čeština, Deutsch, English, Español and Français. Interface and block text are stored in separate translation files, so new languages can be added without modifying the application code.</p>
+          <p data-l="zh">支援六種語言：繁體中文、Čeština、Deutsch、English、Español 與 Français。介面與積木文字皆獨立存放於翻譯檔，新增語言不需修改程式本體。</p>
+        </div>
+      </div>
+
+      <div class="feat w3">
+        <div class="pic">
+          <img data-l="en" src="assets/img/toolbar-en.webp" width="1100" height="61" alt="Toolbar" loading="lazy" decoding="async">
+          <img data-l="zh" src="assets/img/toolbar-zh.webp" width="1100" height="61" alt="工具列" loading="lazy" decoding="async">
+        </div>
+        <div class="body">
+          <span class="chip" style="background:var(--b-move)"></span>
+          <h3><span data-l="en">Project files</span><span data-l="zh">專案檔案</span></h3>
+          <p data-l="en">Projects are saved as JSON files that can be shared and versioned. Keyboard shortcuts: <span class="kbd">Ctrl</span>+<span class="kbd">S</span> save, <span class="kbd">Ctrl</span>+<span class="kbd">O</span> open, <span class="kbd">Ctrl</span>+<span class="kbd">N</span> new.</p>
+          <p data-l="zh">專案以 JSON 格式儲存，便於分享與版本管理。快速鍵：<span class="kbd">Ctrl</span>+<span class="kbd">S</span> 儲存、<span class="kbd">Ctrl</span>+<span class="kbd">O</span> 開啟、<span class="kbd">Ctrl</span>+<span class="kbd">N</span> 新建。</p>
+        </div>
+      </div>
+      <div class="feat w3">
+        <div class="body">
+          <span class="chip" style="background:var(--b-sense)"></span>
+          <h3><span data-l="en">Supported sensors</span><span data-l="zh">支援的感應器</span></h3>
+          <p data-l="en">Dedicated blocks for NXT motors, two-motor movement with steering and slowdown detection, the display, the buzzer and the following sensors:</p>
+          <p data-l="zh">提供 NXT 馬達、雙馬達移動（含轉向與減速偵測）、顯示螢幕與蜂鳴器的專用積木，並支援下列感測器：</p>
+          <div class="hw" style="margin-top:12px">
+            <span><i style="background:var(--b-sense)"></i><span data-l="en">Touch</span><span data-l="zh">觸碰</span></span>
+            <span><i style="background:var(--b-sense)"></i><span data-l="en">Light</span><span data-l="zh">光線</span></span>
+            <span><i style="background:var(--b-sense)"></i><span data-l="en">Sound</span><span data-l="zh">聲音</span></span>
+            <span><i style="background:var(--b-sense)"></i><span data-l="en">Ultrasonic</span><span data-l="zh">超音波</span></span>
+            <span><i style="background:var(--b-sense)"></i><span data-l="en">Color</span><span data-l="zh">顏色</span></span>
+            <span><i style="background:var(--b-sense)"></i><span data-l="en">HiTechnic Gyro</span><span data-l="zh">HiTechnic 陀螺儀</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compat" class="compat">
+  <div class="wrap">
+    <div class="kicker"><span data-l="en">Compatibility</span><span data-l="zh">相容性</span></div>
+    <h2><span data-l="en">Windows XP through Windows 11</span><span data-l="zh">支援 Windows XP 至 Windows 11</span></h2>
+    <p class="sub"><span data-l="en">Built on NW.js 0.14.7 so that older classroom computers remain usable. In practice, this has already allowed classrooms in several regions to keep using their existing teaching equipment. Verified on every major Windows release up to Windows 11 26H2.</span><span data-l="zh">採用 NW.js 0.14.7 開發，讓教室中的舊型電腦依然可以使用；實際上已協助多個地區的教室延續使用既有教具。已於各主要 Windows 版本完成測試，最新驗證至 Windows 11 26H2。</span></p>
+    <div class="os">
+      <div><img src="assets/img/win-xp.png" alt="" loading="lazy" decoding="async"><b>Windows XP</b><small>2001</small><em><span data-l="en">Tested</span><span data-l="zh">已測試</span></em></div>
+      <div><img src="assets/img/win-vista.png" alt="" loading="lazy" decoding="async"><b>Windows Vista</b><small>2006</small><em><span data-l="en">Tested</span><span data-l="zh">已測試</span></em></div>
+      <div><img src="assets/img/win-7.png" alt="" loading="lazy" decoding="async"><b>Windows 7</b><small>2009</small><em><span data-l="en">Tested</span><span data-l="zh">已測試</span></em></div>
+      <div><img src="assets/img/win-8.png" alt="" loading="lazy" decoding="async"><b>Windows 8 / 8.1</b><small>2012</small><em><span data-l="en">Tested</span><span data-l="zh">已測試</span></em></div>
+      <div><img src="assets/img/win-10.png" alt="" loading="lazy" decoding="async"><b>Windows 10</b><small>2015</small><em><span data-l="en">Tested</span><span data-l="zh">已測試</span></em></div>
+      <div><img src="assets/img/win-11.png" alt="" loading="lazy" decoding="async"><b>Windows 11</b><small><span data-l="en">2021 – Now</span><span data-l="zh">2021 – 至今</span></small><em><span data-l="en">Tested (26H2)</span><span data-l="zh">已測試（26H2）</span></em></div>
+    </div>
+    <p class="note"><span data-l="en">Any computer still running a supported version of Windows can be used for NXT instruction.</span><span data-l="zh">只要電腦能執行上述任一版本的 Windows，即可用於 NXT 教學。</span></p>
+    <div class="shot"><img loading="lazy" src="https://github.com/user-attachments/assets/a8dd3d4d-0cbc-45a9-9efe-c7888948fb5e" alt="NXT:Scratch running on multiple Windows versions"></div>
+  </div>
+</section>
+
+<section id="sustainability" class="esg" aria-labelledby="esg-title">
+  <div class="wrap">
+    <div class="kicker"><span data-l="en">Sustainability · ESG</span><span data-l="zh">永續發展 · ESG</span></div>
+    <h2 id="esg-title"><span data-l="en">Reuse before replace: putting idle NXT kits back to work</span><span data-l="zh">先延續，再汰換：讓閒置的 NXT 重回課堂</span></h2>
+    <p class="sub" data-l="en">LEGO® MINDSTORMS® NXT was introduced in 2006, and many schools still keep sets in storage. NXT:Scratch gives this existing hardware, along with older classroom computers, a current teaching role, so that schools can extend the life of equipment they already own instead of retiring it.</p>
+    <p class="sub" data-l="zh">LEGO® MINDSTORMS® NXT 於 2006 年推出，許多學校至今仍保存著整批套件。NXT:Scratch 讓這些既有硬體與教室中的舊型電腦重新承擔教學任務，學校得以延長既有設備的使用年限，而非提前汰換。</p>
+
+    <div class="cycle">
+      <div>
+        <div data-l="en"><small>2006</small><b>NXT introduced</b><span>Purchased in quantity by schools and robotics clubs</span></div>
+        <div data-l="zh"><small>2006</small><b>NXT 推出</b><span>學校與機器人社團大量採購</span></div>
+      </div>
+      <div>
+        <div data-l="en"><small>Later</small><b>Left in storage</b><span>Programming tools no longer matched how students learn</span></div>
+        <div data-l="zh"><small>之後</small><b>閒置於倉庫</b><span>開發工具與學生現行的學習方式脫節</span></div>
+      </div>
+      <div>
+        <div data-l="en"><small>NXT:Scratch</small><b>Modern tooling</b><span>Scratch-style blocks on the same hardware</span></div>
+        <div data-l="zh"><small>NXT:Scratch</small><b>導入現代化工具</b><span>同一套硬體，改用 Scratch 風格積木</span></div>
+      </div>
+      <div>
+        <div data-l="en"><small>Today</small><b>Back in the classroom</b><span>Bricks, motors and sensors teach again</span></div>
+        <div data-l="zh"><small>現在</small><b>重回課堂</b><span>主機、馬達與感測器再次投入教學</span></div>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <span class="letter" style="background:#2e8b57">E</span>
+        <h3><span data-l="en">Environmental: longer hardware life</span><span data-l="zh">環境：延長設備壽命</span></h3>
+        <p data-l="en">Existing NXT bricks, motors and sensors, and computers running Windows XP or later, remain in use for teaching. Extending the service life of equipment already owned is one of the most direct ways to reduce electronic waste and avoid the resources consumed by replacement purchases.</p>
+        <p data-l="zh">既有的 NXT 主機、馬達、感測器，以及執行 Windows XP 以上版本的電腦，都能繼續用於教學。延長既有設備的使用年限，是減少電子廢棄物、避免汰換採購耗用資源最直接的方式之一。</p>
+      </div>
+      <div class="pillar">
+        <span class="letter" style="background:#3b6fd4">S</span>
+        <h3><span data-l="en">Social: equitable access to learning</span><span data-l="zh">社會：促進教育平權</span></h3>
+        <p data-l="en">The software is free, runs on older computers and is available in six languages. Schools and regions with limited budgets can teach current block-based programming with the equipment they already have, and the software has already been downloaded in more than 20 countries and regions.</p>
+        <p data-l="zh">軟體免費、可在舊型電腦上執行，並提供六種語言。預算有限的學校與地區，也能以既有設備教授現今主流的積木式程式設計；目前已知有 20 個以上的國家與地區下載使用。</p>
+      </div>
+      <div class="pillar">
+        <span class="letter" style="background:#7a4fd0">G</span>
+        <h3><span data-l="en">Governance: open and accountable</span><span data-l="zh">治理：公開透明</span></h3>
+        <p data-l="en">Releases, the license and the issue tracker are public on GitHub. Bug reports, feature requests and translations come from the education community, and every change is published as a versioned release.</p>
+        <p data-l="zh">版本發布、授權條款與問題追蹤皆公開於 GitHub。問題回報、功能建議與翻譯由教育社群共同參與，每次更新皆以具版本號的正式版本公開發布。</p>
+      </div>
+    </div>
+
+    <div class="reach">
+      <div class="reach-head">
+        <div class="big">20<span>+</span></div>
+        <div>
+          <h3><span data-l="en">Countries and regions with known downloads</span><span data-l="zh">已知下載使用的國家與地區</span></h3>
+          <p data-l="en">Download statistics are not collected systematically, so the actual reach is likely wider. The list below is not exhaustive.</p>
+          <p data-l="zh">本專案未進行完整的下載統計，實際使用範圍應更廣，以下僅列出目前已知的國家與地區。</p>
+        </div>
+      </div>
+      <div class="regions">
+        <div class="rg"><h4><span data-l="en">Asia-Pacific</span><span data-l="zh">亞太</span></h4><div class="chips"><span><span data-l="en">Taiwan</span><span data-l="zh">台灣</span></span><span><span data-l="en">Hong Kong</span><span data-l="zh">香港</span></span><span><span data-l="en">Macau</span><span data-l="zh">澳門</span></span><span><span data-l="en">Japan</span><span data-l="zh">日本</span></span><span><span data-l="en">South Korea</span><span data-l="zh">韓國</span></span><span><span data-l="en">China</span><span data-l="zh">中國</span></span><span><span data-l="en">Malaysia</span><span data-l="zh">馬來西亞</span></span><span><span data-l="en">Singapore</span><span data-l="zh">新加坡</span></span><span><span data-l="en">Vietnam</span><span data-l="zh">越南</span></span><span><span data-l="en">Thailand</span><span data-l="zh">泰國</span></span><span><span data-l="en">Philippines</span><span data-l="zh">菲律賓</span></span><span><span data-l="en">India</span><span data-l="zh">印度</span></span><span><span data-l="en">Australia</span><span data-l="zh">澳洲</span></span></div></div>
+        <div class="rg"><h4><span data-l="en">Americas</span><span data-l="zh">美洲</span></h4><div class="chips"><span><span data-l="en">United States</span><span data-l="zh">美國</span></span><span><span data-l="en">Canada</span><span data-l="zh">加拿大</span></span><span><span data-l="en">Mexico</span><span data-l="zh">墨西哥</span></span></div></div>
+        <div class="rg"><h4><span data-l="en">Europe</span><span data-l="zh">歐洲</span></h4><div class="chips"><span><span data-l="en">Czech Republic</span><span data-l="zh">捷克</span></span><span><span data-l="en">Spain</span><span data-l="zh">西班牙</span></span><span><span data-l="en">Germany</span><span data-l="zh">德國</span></span><span><span data-l="en">Austria</span><span data-l="zh">奧地利</span></span></div></div>
+      </div>
+    </div>
+
+    <div class="esg-foot">
+      <div class="stat">
+        <div class="num"><span data-l="en">62 million t</span><span data-l="zh">6,200 萬公噸</span></div>
+        <p data-l="en">E-waste generated worldwide in 2022 (62 billion kg), of which only 22.3% was documented as formally collected and recycled. Keeping working equipment in use is a practical contribution schools can make. Source: <a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx">ITU &amp; UNITAR, Global E-waste Monitor 2024</a></p>
+        <p data-l="zh">2022 年全球產生的電子廢棄物總量，其中僅 22.3% 有正式回收紀錄。讓仍可運作的設備持續使用，是學校能實際做到的貢獻。資料來源：<a href="https://www.itu.int/en/ITU-D/Environment/Pages/Publications/The-Global-E-waste-Monitor-2024.aspx">ITU 與 UNITAR《Global E-waste Monitor 2024》</a></p>
+      </div>
+      <div class="sdg">
+        <h3><span data-l="en">UN SDGs supported</span><span data-l="zh">對應聯合國 SDGs</span></h3>
+        <span><i style="background:#c5192d">4</i><span data-l="en">Quality Education</span><span data-l="zh">優質教育</span></span>
+        <span><i style="background:#bf8b2e; color:var(--ink)">12</i><span data-l="en">Responsible Consumption and Production</span><span data-l="zh">負責任的消費與生產</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="robot">
+  <div class="wrap robot">
+    <div>
+      <div class="kicker"><span data-l="en">Teaching resources</span><span data-l="zh">教學資源</span></div>
+      <h2><span data-l="en">Sample robot building instructions included</span><span data-l="zh">內附範例機器人組裝說明</span></h2>
+      <p class="sub" data-l="en">The <b>Sample Robot</b> button opens a step-by-step building guide for two basic NXT vehicles, so a class can begin programming without designing a robot first.</p>
+      <p class="sub" data-l="zh">點選軟體中的「範例機器人」即可開啟逐步組裝說明，內含兩款基本 NXT 車型，課堂可直接進入程式設計，無需先自行設計機構。</p>
+      <ul data-l="en">
+        <li><b>OFDL Simple Car</b>: a minimal design that is quick to build (requires parts 55615 and 64178, not included in the NXT Core Set)</li>
+        <li><b>Tufts University NXT Basic Car</b>: a sturdy, classic design well suited to teaching</li>
+      </ul>
+      <ul data-l="zh">
+        <li><b>OFDL 簡易車</b>：結構精簡、組裝快速（需另備零件 55615、64178，NXT 核心組未包含）</li>
+        <li><b>Tufts University NXT 基本車</b>：結構穩固的經典車型，適合教學使用</li>
+      </ul>
+    </div>
+    <div class="img"><img src="assets/img/sample-robot.webp" width="1000" height="750" alt="OFDL NXT 9797 camp set basic car" loading="lazy" decoding="async"></div>
+  </div>
+</section>
+
+<section id="download" style="padding-top:8px">
+  <div class="wrap">
+    <div class="kicker"><span data-l="en">Download</span><span data-l="zh">下載</span></div>
+    <h2><span data-l="en">Download and installation</span><span data-l="zh">下載與安裝</span></h2>
+    <p class="sub"><span data-l="en">The current installer is published on the GitHub Releases page.</span><span data-l="zh">最新版安裝程式發布於 GitHub Releases 頁面。</span></p>
+    <div class="dl">
+      <div class="panel">
+        <h3><span data-l="en">System requirements</span><span data-l="zh">系統需求</span></h3>
+        <ul class="req">
+          <li><b><span data-l="en">Operating system</span><span data-l="zh">作業系統</span></b><span>Windows XP / Vista / 7 / 8 / 8.1 / 10 / 11</span></li>
+          <li><b><span data-l="en">Hardware</span><span data-l="zh">硬體</span></b><span data-l="en">LEGO® NXT 2.0 (recommended) or NXT 1.0</span><span data-l="zh">LEGO® NXT 2.0（建議）或 NXT 1.0</span></li>
+          <li><b><span data-l="en">Connection</span><span data-l="zh">連線</span></b><span data-l="en">USB cable, or Bluetooth</span><span data-l="zh">USB 傳輸線或藍牙</span></li>
+          <li><b><span data-l="en">Driver</span><span data-l="zh">驅動程式</span></b><span data-l="en">NXT USB driver (installing the EV3 Lab software is recommended)</span><span data-l="zh">NXT USB 驅動程式（建議安裝 EV3 Lab 軟體）</span></li>
+          <li><b><span data-l="en">Disk space</span><span data-l="zh">磁碟空間</span></b><span data-l="en">300 MB free</span><span data-l="zh">300 MB 以上</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3><span data-l="en">Installation</span><span data-l="zh">安裝步驟</span></h3>
+        <ol class="steps">
+          <li><span data-l="en">Download <code data-fname>NXTScratch_Setup_&lt;version&gt;.exe</code>.</span><span data-l="zh">下載 <code data-fname>NXTScratch_Setup_&lt;版本&gt;.exe</code>。</span></li>
+          <li><span data-l="en">Run the installer.</span><span data-l="zh">執行安裝程式。</span></li>
+          <li><span data-l="en">Complete the setup wizard.</span><span data-l="zh">依安裝精靈指示完成安裝。</span></li>
+          <li><span data-l="en">Start NXT:Scratch from the Start menu.</span><span data-l="zh">從「開始」功能表啟動 NXT:Scratch。</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="dl-cta">
+      <a class="btn btn-primary" data-latest href="https://github.com/a10036gt/NXT-Scratch/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
+        <span data-l="en">Download installer</span><span data-l="zh">下載安裝程式</span>
+        <span class="ver" data-ver></span>
+      </a>
+      <p class="relinfo" data-relinfo hidden></p>
+      <a class="btn btn-ghost" href="https://github.com/a10036gt/NXT-Scratch/releases"><span data-l="en">Release history</span><span data-l="zh">歷史版本</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="start" style="padding-top:8px">
+  <div class="wrap">
+    <div class="kicker"><span data-l="en">Getting started</span><span data-l="zh">快速入門</span></div>
+    <h2><span data-l="en">Run your first program</span><span data-l="zh">執行第一個程式</span></h2>
+    <div class="qs">
+      <div class="panel">
+        <div class="pic">
+          <img data-l="en" src="assets/img/status-en.webp" width="640" height="736" alt="" loading="lazy" style="max-height:340px; width:100%; object-fit:cover; object-position:top">
+          <img data-l="zh" src="assets/img/status-zh.webp" width="640" height="736" alt="" loading="lazy" style="max-height:340px; width:100%; object-fit:cover; object-position:top">
+        </div>
+        <div class="txt">
+          <h3><span class="num">1</span><span data-l="en">Connect the NXT</span><span data-l="zh">連接 NXT</span></h3>
+          <ol data-l="en"><li>Power on the NXT brick.</li><li>Connect it by USB, or select Bluetooth in the status panel.</li><li>Open <b>NXT Status</b> to confirm the brick is detected.</li></ol>
+          <ol data-l="zh"><li>開啟 NXT 主機電源。</li><li>以 USB 連接，或於狀態面板選擇藍牙連線。</li><li>開啟「NXT 狀態」確認主機已被偵測。</li></ol>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="pic">
+          <img data-l="en" src="assets/img/blocks-en.webp" srcset="assets/img/blocks-en-760.webp 760w, assets/img/blocks-en.webp 1100w" sizes="(max-width: 960px) 100vw, 740px" width="1100" height="744" alt="" loading="lazy" style="max-height:340px; width:100%; object-fit:cover; object-position:left top">
+          <img data-l="zh" src="assets/img/blocks-zh.webp" srcset="assets/img/blocks-zh-760.webp 760w, assets/img/blocks-zh.webp 1100w" sizes="(max-width: 960px) 100vw, 740px" width="1100" height="744" alt="" loading="lazy" style="max-height:340px; width:100%; object-fit:cover; object-position:left top">
+        </div>
+        <div class="txt">
+          <h3><span class="num">2</span><span data-l="en">Build and download</span><span data-l="zh">編寫並下載</span></h3>
+          <ol data-l="en"><li>Drag blocks from the palette onto the workspace.</li><li>Attach them below <b>when program starts</b>.</li><li>Click <b>Download and Run</b>.</li></ol>
+          <ol data-l="zh"><li>從積木區將積木拖曳至工作區。</li><li>將積木接在「當程式開始時」下方。</li><li>點選「下載並執行」。</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:8px" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="kicker"><span data-l="en">FAQ</span><span data-l="zh">常見問題</span></div>
+    <h2 id="faq-title"><span data-l="en">Frequently asked questions</span><span data-l="zh">常見問題</span></h2>
+    <div class="faq">
+      <details>
+        <summary><span data-l="en">Is NXT:Scratch free?</span><span data-l="zh">NXT:Scratch 是免費的嗎？</span></summary>
+        <p data-l="en">Yes. NXT:Scratch is freeware. It may be used free of charge with LEGO® NXT 1.0 and NXT 2.0 hardware for personal, educational and commercial purposes, as described in the license.</p>
+        <p data-l="zh">是。NXT:Scratch 為免費軟體，依授權條款，可免費搭配 LEGO® NXT 1.0 與 NXT 2.0 硬體用於個人、教育及商業用途。</p>
+      </details>
+      <details>
+        <summary><span data-l="en">Which versions of Windows are supported?</span><span data-l="zh">支援哪些 Windows 版本？</span></summary>
+        <p data-l="en">Windows XP, Vista, 7, 8/8.1, 10 and 11. Testing currently covers releases up to Windows 11 26H2. The application is distributed as a Windows installer.</p>
+        <p data-l="zh">支援 Windows XP、Vista、7、8/8.1、10 與 11，目前已測試至 Windows 11 26H2。軟體以 Windows 安裝程式形式發布。</p>
+      </details>
+      <details>
+        <summary><span data-l="en">Does it work with the original NXT 1.0 set?</span><span data-l="zh">可以搭配初代 NXT 1.0 使用嗎？</span></summary>
+        <p data-l="en">Yes. Both NXT 1.0 and NXT 2.0 bricks are supported; NXT 2.0 is recommended.</p>
+        <p data-l="zh">可以。NXT 1.0 與 NXT 2.0 主機皆支援，建議使用 NXT 2.0。</p>
+      </details>
+      <details>
+        <summary><span data-l="en">How does the computer connect to the NXT brick?</span><span data-l="zh">電腦如何與 NXT 主機連線？</span></summary>
+        <p data-l="en">Over USB or Bluetooth, selected in the NXT Status panel. USB requires the NXT USB driver, which the current installer sets up automatically; installing the LEGO EV3 Lab software is another way to obtain it.</p>
+        <p data-l="zh">可透過 USB 或藍牙連線，於「NXT 狀態」面板中選擇。USB 連線需要 NXT USB 驅動程式，目前版本的安裝程式會自動安裝，亦可透過安裝 LEGO EV3 Lab 軟體取得。</p>
+      </details>
+      <details>
+        <summary><span data-l="en">How is it different from NXT-G or BricxCC?</span><span data-l="zh">與 NXT-G、BricxCC 有什麼不同？</span></summary>
+        <p data-l="en">NXT-G uses LabVIEW-style dataflow programming and BricxCC is a text-based NXC editor. NXT:Scratch provides Scratch-style blocks for beginners, converts them to NXC automatically, and compiles them with the NBC/NXC compiler from the BricxCC project.</p>
+        <p data-l="zh">NXT-G 採用 LabVIEW 式的資料流程設計，BricxCC 則是文字式的 NXC 編輯器。NXT:Scratch 提供適合初學者的 Scratch 風格積木，自動轉換為 NXC，並使用 BricxCC 專案的 NBC/NXC 編譯器進行編譯。</p>
+      </details>
+      <details>
+        <summary><span data-l="en">Can students see the code generated from their blocks?</span><span data-l="zh">學生能看到積木產生的程式碼嗎？</span></summary>
+        <p data-l="en">Yes. The NXC code panel shows the generated source and updates as blocks are edited, which supports the transition from blocks to text-based programming.</p>
+        <p data-l="zh">可以。NXC 程式碼面板會顯示產生的程式碼，並隨積木修改即時更新，有助於從積木程式銜接到文字式程式設計。</p>
+      </details>
+      <details>
+        <summary><span data-l="en">Which interface languages are available?</span><span data-l="zh">提供哪些介面語言？</span></summary>
+        <p data-l="en">Traditional Chinese, Čeština, Deutsch, English, Español and Français. Additional languages can be contributed through the translation files.</p>
+        <p data-l="zh">提供繁體中文、Čeština、Deutsch、English、Español 與 Français，亦可透過翻譯檔貢獻其他語言。</p>
+      </details>
+      <details>
+        <summary><span data-l="en">How does NXT:Scratch relate to sustainability and ESG?</span><span data-l="zh">NXT:Scratch 與永續發展、ESG 有什麼關係？</span></summary>
+        <p data-l="en">It lets schools keep using NXT kits and older computers they already own, extending the service life of that equipment and reducing electronic waste. Because it is free, multilingual and runs on older Windows versions, it also lowers the cost of teaching programming for schools with limited budgets. It has been downloaded in more than 20 countries and regions. This supports UN Sustainable Development Goals 4 (Quality Education) and 12 (Responsible Consumption and Production).</p>
+        <p data-l="zh">它讓學校得以繼續使用既有的 NXT 套件與舊型電腦，延長設備的使用年限並減少電子廢棄物。軟體免費、支援多語言且可在舊版 Windows 上執行，也降低了預算有限學校的程式教育成本，目前已知有 20 個以上的國家與地區下載使用，呼應聯合國永續發展目標 SDG 4（優質教育）與 SDG 12（負責任的消費與生產）。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contribute" style="padding-top:8px">
+  <div class="wrap contrib">
+    <div>
+      <div class="kicker"><span data-l="en">Contributing</span><span data-l="zh">參與貢獻</span></div>
+      <h2><span data-l="en">Translations and feedback</span><span data-l="zh">翻譯與意見回饋</span></h2>
+      <p class="sub" data-l="en">Interface text is defined in <code>translations.js</code> and block text in <code>scratch_msgs.js</code>. Both files are packaged in <code>package.nw</code>, which can be opened with 7-Zip. Translations submitted as pull requests may be included in the official release.</p>
+      <p class="sub" data-l="zh">介面文字定義於 <code>translations.js</code>，積木文字定義於 <code>scratch_msgs.js</code>，兩者皆封裝於 <code>package.nw</code>，可使用 7-Zip 開啟。以 Pull Request 提交的翻譯，經審核後可收錄於正式版本。</p>
+      <div class="pills">
+        <span class="pill"><span data-l="en">Bug reports</span><span data-l="zh">問題回報</span></span>
+        <span class="pill"><span data-l="en">Feature requests</span><span data-l="zh">功能建議</span></span>
+        <span class="pill"><span data-l="en">Translations</span><span data-l="zh">翻譯</span></span>
+        <span class="pill"><span data-l="en">Documentation</span><span data-l="zh">文件</span></span>
+      </div>
+      <div class="dl-cta"><a class="btn btn-ghost" href="https://github.com/a10036gt/NXT-Scratch/issues"><span data-l="en">Open an issue</span><span data-l="zh">提交 Issue</span></a></div>
+    </div>
+<pre class="code"><span class="c">// translations.js</span>
+<span class="k">var</span> I18N_LANG_DISPLAY = {
+  <span class="s">'zh-tw'</span>: <span class="s">'繁體中文'</span>,
+  <span class="s">'en'</span>: <span class="s">'English'</span>,
+  <span class="s">'your-lang'</span>: <span class="s">'Your Language'</span>
+};
+<span class="k">var</span> I18N_TRANSLATIONS = {
+  <span class="s">'your-lang'</span>: {
+    <span class="s">'toolbar.run'</span>: <span class="s">'…'</span>
+  }
+};
+
+<span class="c">// scratch_msgs.js</span>
+Blockly.ScratchMsgs.locales[<span class="s">"your-lang"</span>] = {
+  NXT_MOTOR_RUNFOR: <span class="s">"%1 run for %2 %3 at %4% speed"</span>,
+  NXT_SENSORS_TOUCH: <span class="s">"%1 is pressed?"</span>
+};</pre>
+  </div>
+</section>
+
+<section class="support" style="padding-top:0">
+  <div class="wrap">
+    <div class="card">
+      <div>
+        <h2><span data-l="en">Free to use, supported by the community</span><span data-l="zh">免費提供，由社群支持</span></h2>
+        <p data-l="en">NXT:Scratch is and will remain free. Contributions help fund ongoing maintenance and development.</p>
+        <p data-l="zh">NXT:Scratch 將持續免費提供。您的贊助將用於後續維護與功能開發。</p>
+      </div>
+      <a class="btn btn-ghost" href="https://ko-fi.com/a10036kf"><span data-l="en">Support on Ko-fi</span><span data-l="zh">透過 Ko-fi 贊助</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="ftitle"><img src="assets/img/favicon-64.png" alt="" width="22" height="22">NXT:Scratch</p>
+      <p><span data-l="en">Developed by</span><span data-l="zh">開發者：</span> Anthony Hsu, OFDL Robotics Taiwan · <a href="https://github.com/a10036gt">@a10036gt</a></p>
+      <p><span data-l="en">Built with</span><span data-l="zh">使用技術：</span> <a href="https://github.com/scratchfoundation/scratch-blocks">Scratch Blocks</a>, <a href="https://nwjs.io/">NW.js</a>, <a href="https://codemirror.net/">CodeMirror</a>, <a href="http://bricxcc.sourceforge.net/nbc/">NBC/NXC</a></p>
+      <p><a href="https://github.com/a10036gt/NXT-Scratch/blob/main/LICENSE"><span data-l="en">Freeware license</span><span data-l="zh">授權條款</span></a></p>
+    </div>
+    <div>
+      <p data-l="en">LEGO® and MINDSTORMS® are trademarks of the LEGO Group. Scratch is a project of the Scratch Foundation, developed at the MIT Media Lab. Windows is a trademark of Microsoft Corporation. NXT:Scratch is an independent project and is not affiliated with or endorsed by these organizations.</p>
+      <p data-l="zh">LEGO® 與 MINDSTORMS® 為 LEGO Group 之商標。Scratch 為 Scratch Foundation 之專案，由 MIT Media Lab 開發。Windows 為 Microsoft Corporation 之商標。NXT:Scratch 為獨立專案，與上述組織無任何隸屬或背書關係。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Language toggle: switch instantly and remember the choice */
+(function () {
+  var root = document.documentElement, btns = document.querySelectorAll('.lang button');
+  var titles = { 'en': document.title, 'zh-Hant': 'NXT:Scratch｜LEGO® NXT 的 Scratch 積木程式軟體（免費）' };
+  function sync() {
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === root.lang)); });
+    document.title = titles[root.lang] || titles.en;
+  }
+  sync();
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      root.lang = b.dataset.set;
+      try { localStorage.setItem('nxts-lang', b.dataset.set); } catch (e) {}
+      sync();
+    });
+  });
+})();
+
+/* Resolve the newest release's .exe so the download buttons fetch it directly.
+   Falls back to the Releases page if the GitHub API is unavailable or rate-limited. */
+(function () {
+  var API = 'https://api.github.com/repos/a10036gt/NXT-Scratch/releases/latest';
+  var KEY = 'nxts-latest-v1', TTL = 30 * 60 * 1000;
+    function apply(rel) {
+    if (!rel || !rel.url) return;
+    document.querySelectorAll('[data-latest]').forEach(function (a) { a.href = rel.url; });
+    document.querySelectorAll('[data-ver]').forEach(function (el) { el.textContent = rel.tag; });
+    document.querySelectorAll('[data-fname]').forEach(function (el) { el.textContent = rel.name; });
+    var info = document.querySelector('[data-relinfo]');
+    if (info) {
+      var base = rel.tag + (rel.size ? ' · ' + (rel.size / 1048576).toFixed(1) + ' MB' : '');
+      var d = rel.date ? String(rel.date).slice(0, 10) : '';
+      info.innerHTML = '<span data-l="en">' + base + (d ? ' · released ' + d : '') + '</span>' +
+                       '<span data-l="zh">' + base + (d ? ' · 發布於 ' + d : '') + '</span>';
+      info.hidden = false;
+    }
+  }
+  try {
+    var c = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+    if (c && Date.now() - c.t < TTL) { apply(c.rel); return; }
+  } catch (e) {}
+  if (!window.fetch) return;
+  fetch(API, { headers: { 'Accept': 'application/vnd.github+json' } })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (j) {
+      var exe = (j.assets || []).filter(function (a) { return /\.exe$/i.test(a.name); })[0];
+      if (!exe) return;
+      var rel = { url: exe.browser_download_url, name: exe.name, size: exe.size, tag: j.tag_name, date: j.published_at };
+      try { sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), rel: rel })); } catch (e) {}
+      apply(rel);
+    })
+    .catch(function () { /* keep the Releases page link */ });
+})();
+</script>
+</body>
+</html>
