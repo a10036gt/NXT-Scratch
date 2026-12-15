@@ -1,262 +1,400 @@
-# FREEWARE LICENSE WITH PLATFORM RESTRICTION
+LICENSE AGREEMENT FOR NXT:SCRATCH
 
-Copyright (c) 2025 Anthony Hsu  
+Copyright (C) 2026 Anthony Hsu
 All rights reserved.
 
-This software is provided as FREEWARE for use with LEGO® NXT hardware.
+Version 1.3
+Last Updated: 2026/12/15
 
-================================================================================
 
-## GRANT OF LICENSE
+1. OVERVIEW
 
-Subject to the terms and conditions of this License, the copyright holder 
-grants you a limited, non-exclusive, non-transferable, revocable license to:
+NXT:Scratch is an independent software project that provides a modern, Scratch-like programming environment for LEGO(R) MINDSTORMS(R) NXT users.
 
-1. Use this software ("NXT:Scratch") solely with LEGO® NXT 1.0 and NXT 2.0 
-   hardware for personal, educational, or commercial purposes.
+Platform Support: Windows XP through Windows 11
+Hardware Compatibility: LEGO(R) MINDSTORMS(R) NXT 1.0 and NXT 2.0 exclusively
+Distribution: Provided free of charge as FREEWARE
 
-2. Install and run the software on devices you own or control.
+1.1 FREEWARE AND OPEN SOURCE STATUS
 
-3. Create programs, projects, and content using the software.
+NXT:Scratch is distributed as FREEWARE but is NOT open-source software.
 
-4. Share unmodified copies of the software, provided that:
-   - This license is included with each copy
-   - No fee is charged for the software itself
-   - You do not imply endorsement by the copyright holder
+The software is proprietary and remains protected by applicable copyright laws. All rights not expressly granted under this Agreement are reserved by the copyright holder.
 
-================================================================================
+The project is maintained through a single official distribution channel controlled by the copyright holder.
 
-## RESTRICTIONS
+Community contributions, including bug fixes, translations, compatibility improvements, documentation, and feature enhancements, are welcome through the official review process described in Section 3.
 
-You may NOT:
+1.2 SCOPE OF THIS AGREEMENT
 
-### 1. PLATFORM RESTRICTION
+This Agreement governs the use, installation, and redistribution of NXT:Scratch and its proprietary components.
 
-This software is DESIGNED AND TESTED exclusively for LEGO® NXT 1.0 and 
-NXT 2.0 hardware. Use with any other robotics platform (including but not 
-limited to LEGO® EV3, SPIKE Prime, Arduino, Raspberry Pi, VEX, or any other 
-robotics hardware) is not supported and may violate this license.
+Third-party open-source components incorporated into or distributed with the software are governed by their respective licenses, as described in Section 5.
 
-### 2. SOURCE CODE
+Nothing in this Agreement shall override rights granted by applicable third-party open-source licenses or mandatory provisions of applicable law.
 
-- Access, view, or obtain the source code
-- Reverse engineer, decompile, or disassemble the software, except to the 
-  extent expressly permitted by applicable law
-- Attempt to derive the source code by any means
 
-### 3. MODIFICATION
+2. OWNERSHIP AND TRADEMARKS
 
-- Modify, adapt or alter the software
-- Create derivative works based on the software
-- Remove, obscure, or alter any proprietary notices
+2.1 COPYRIGHT AND OWNERSHIP
 
-### 4. REDISTRIBUTION
+NXT:Scratch, including its proprietary source code, executable files, original interface elements, documentation, and other original materials, is protected by copyright.
 
-- Sell, rent, lease, or sublicense the software
-- Distribute as part of a commercial product without permission
-- Redistribute modified versions
-- Use the software to develop competing products
+Copyright (C) 2026 Anthony Hsu.
 
-### 5. CIRCUMVENTION
+All rights not expressly granted to users under this Agreement are reserved by the copyright holder.
 
-- Bypass or disable any platform restrictions or security features
-- Use the software in any manner that violates this license
+This Agreement does not transfer ownership of NXT:Scratch or any of its proprietary components to the user.
 
-================================================================================
+2.2 THIRD-PARTY TRADEMARKS
 
-## INTELLECTUAL PROPERTY
+LEGO(R), MINDSTORMS(R), NXT, and related marks are trademarks of the LEGO Group.
 
-1. This software is licensed, not sold. All rights, title, and interest in 
-   and to the software, including all intellectual property rights, remain 
-   with the copyright holder.
+The LEGO Group does not sponsor, authorize, endorse, or maintain NXT:Scratch.
 
-2. The software is protected by copyright laws and international treaties.
+Scratch is a separate project. NXT:Scratch is not affiliated with, endorsed by, or officially associated with the Scratch project or its maintainers.
 
-3. No rights are granted except as expressly set forth in this license.
+The use of the terms "NXT" and "Scratch" in the software name is intended solely to describe the software's hardware compatibility and programming functionality.
 
-4. **No patent rights are granted under this license.**
+All other product names, trademarks, and registered trademarks belong to their respective owners.
 
-================================================================================
 
-## EDUCATIONAL AND COMMERCIAL USE
+3. LICENSE TERMS
 
-### 1. EDUCATIONAL USE
+By installing, copying, or using NXT:Scratch, you agree to the terms and conditions of this Agreement.
 
-Schools, educational institutions, and non-profit organizations may use 
-this software free of charge for educational purposes with LEGO® NXT 
-hardware.
+3.1 PERMITTED USES
 
-### 2. COMMERCIAL USE
+You MAY:
 
-Commercial robotics education providers may use this software in paid 
-courses or workshops, provided:
-- The software is used exclusively with LEGO® NXT hardware
-- The software itself is not resold
-- Proper attribution is provided
+- Use NXT:Scratch with LEGO(R) MINDSTORMS(R) NXT 1.0 and NXT 2.0 hardware for personal, educational, research, or commercial purposes.
+- Install and run the software on devices that you own or are authorized to use.
+- Create, modify, execute, and share your own programs, projects, and other content using the software.
+- Use the software in schools, educational institutions, robotics competitions, training programs, and commercial educational activities.
+- Make reasonable backup copies of the software for personal or organizational use, subject to applicable law.
+- Share unmodified copies of the complete software distribution, provided that this Agreement and all applicable third-party license notices are included.
 
-### 3. BULK LICENSING
+3.2 RESTRICTIONS
 
-For bulk licensing or custom commercial arrangements, contact the 
-copyright holder.
+You MAY NOT, except where expressly permitted by this Agreement or applicable law:
 
-================================================================================
+A. Unauthorized Modification and Redistribution
 
-## USER-CREATED CONTENT
+- Redistribute modified versions of NXT:Scratch.
+- Publish, distribute, or maintain public forks of NXT:Scratch.
+- Publish modified release builds or unofficial derivative distributions without prior written permission from the copyright holder.
+- Remove, alter, or obscure copyright notices, proprietary notices, or license information belonging to NXT:Scratch.
 
-You retain all rights to programs, projects, and content you create using 
-this software. The copyright holder claims no ownership over your creations.
+B. Unauthorized Incorporation
 
-You may freely share your projects, but such sharing does not grant any 
-rights to the software itself.
+- Copy, extract, or incorporate proprietary portions of NXT:Scratch into another software project or product without prior written permission from the copyright holder.
+- Reuse proprietary source code, original interface assets, or other copyright-protected materials from NXT:Scratch outside the scope of this Agreement.
 
-================================================================================
+This restriction does not apply to third-party open-source components listed in Section 5, which remain subject to their respective licenses.
 
-## THIRD-PARTY COMPONENTS
+C. Platform Restrictions
 
-This software incorporates the following third-party components:
+NXT:Scratch is specifically designed and licensed for use with LEGO(R) MINDSTORMS(R) NXT 1.0 and NXT 2.0 hardware.
 
-### 1. Scratch Blocks
+You may not modify, adapt, or create derivative versions of NXT:Scratch for the purpose of enabling native support for other robotics platforms, including but not limited to LEGO(R) MINDSTORMS(R) EV3, VEX IQ, or Arduino, without prior written permission from the copyright holder.
 
-- **Usage:** Integrated as library
-- **Copyright:** (c) Scratch Foundation
-- **License:** Apache License 2.0
-- **URL:** https://github.com/scratchfoundation/scratch-blocks/
+This restriction applies to NXT:Scratch and its proprietary components. It does not restrict independently developed software that does not incorporate copyright-protected portions of NXT:Scratch.
 
-### 2. NW.js
+D. Reverse Engineering
 
-- **Usage:** Application runtime framework
-- **Copyright:** (c) NW.js Authors
-- **License:** MIT License
-- **URL:** https://github.com/nwjs/nw.js
+You may not reverse engineer, decompile, or disassemble the proprietary components of NXT:Scratch, except where such activities are permitted or cannot lawfully be restricted under applicable law.
 
-### 3. CodeMirror
+This restriction does not apply to third-party open-source components listed in Section 5. Those components may be obtained, inspected, modified, and redistributed in accordance with their respective licenses.
 
-- **Usage:** Code editor component
-- **Copyright:** (c) Marijn Haverbeke
-- **License:** MIT License
-- **URL:** https://github.com/codemirror/codemirror5
+Nothing in this Agreement shall prevent any activity that is expressly permitted by mandatory applicable law.
 
-### 4. NXC/NBC Compiler
+3.3 EDUCATIONAL AND COMMERCIAL USE
 
-- **Usage:** External executable (process invocation only, no source code modification)
-- **Copyright:** (c) John Hansen
-- **License:** Mozilla Public License 1.1
-- **URL:** http://bricxcc.sourceforge.net
+NXT:Scratch is provided free of charge.
 
-Each component is subject to its respective license terms. See the LICENSE 
-folder in the distribution for complete license texts.
+The following uses are expressly permitted:
 
-**NOTICE:** This product includes software developed by the Scratch Foundation, 
-NW.js Authors, Marijn Haverbeke, and John Hansen.
+- Schools and educational institutions may install and use the software free of charge.
+- Robotics education providers and training centers may use the software in paid courses, workshops, and educational programs.
+- Commercial organizations may use the software for internal training, demonstrations, and educational activities.
+- Instructors may use the software when providing paid educational services.
 
-================================================================================
+However, the software itself may not be sold, sublicensed for a separate fee, or distributed as a separately chargeable software product without prior written permission from the copyright holder.
 
-## DISCLAIMER OF WARRANTIES
+Charging for educational services, instruction, training, or other independently provided services involving the software is permitted.
 
-THE SOFTWARE IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, 
-FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+3.4 COMMUNITY CONTRIBUTIONS
 
-THE COPYRIGHT HOLDER DOES NOT WARRANT THAT:
-- The software will meet your requirements
-- The software will be uninterrupted, secure, or error-free
-- Any errors will be corrected
-- Results will be accurate or reliable
+Community contributions are welcome and encouraged.
 
-### TRADEMARK DISCLAIMER
+Contributors may create modifications solely for submission to the copyright holder for review, including:
 
-**LEGO®** and **MINDSTORMS®** are trademarks of the LEGO Group.  
-**Scratch** is a trademark of the MIT Media Lab.
+- Bug fixes and error corrections.
+- Translations and localization.
+- Hardware and software compatibility improvements.
+- Documentation and educational materials.
+- New features and functionality improvements.
 
-This software is independently developed and is not affiliated with, 
-sponsored by, or endorsed by the LEGO Group or MIT Media Lab.
+Modifications created for submission under this section are permitted solely for the purpose of review and remain subject to the platform restrictions and other applicable provisions of this Agreement.
 
-The use of "NXT" and "Scratch" in the software name is purely descriptive 
-to indicate compatibility and functionality, and does not imply endorsement 
-by the trademark holders.
+Accepted submission methods include:
 
-================================================================================
+- GitHub Pull Requests.
+- Patch files.
+- Translation files.
+- Source file submissions.
+- Private review repositories.
+- Other submission methods approved by the copyright holder.
 
-## LIMITATION OF LIABILITY
+Public redistribution of modified versions remains prohibited without prior written permission.
 
-TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL THE COPYRIGHT 
-HOLDER BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR 
-PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO:
+The copyright holder reserves the right to review, accept, reject, modify, or decline any contribution at their discretion.
 
-- Loss of profits, revenue, data, or use
-- Cost of substitute goods or services
-- Business interruption
-- Any damages arising from use or inability to use the software
+Acceptance of a contribution does not guarantee its inclusion in any particular release.
 
-EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+Contributors whose work is incorporated into official releases will normally be acknowledged in the release notes or contributor credits.
 
-Some jurisdictions do not allow limitation of liability, so this may not 
-apply to you.
+3.5 CONTRIBUTOR RIGHTS AND LICENSE
 
-================================================================================
+Unless otherwise agreed in writing, contributors retain ownership of the copyright in their original contributions.
 
-## TERMINATION
+By submitting a contribution for review, the contributor grants Anthony Hsu, as the copyright holder of NXT:Scratch, a perpetual, worldwide, non-exclusive, royalty-free, irrevocable license to:
 
-1. This license is effective until terminated.
+- Use and reproduce the contribution.
+- Modify, adapt, and create derivative works based on the contribution.
+- Incorporate the contribution into NXT:Scratch and its official releases.
+- Distribute and make the contribution available as part of official releases.
+- Sublicense and authorize the use of the contribution as part of NXT:Scratch and its official distributions.
 
-2. This license terminates automatically if you breach any term.
+This license applies only to the rights that the contributor owns or is authorized to license.
 
-3. Upon termination, you must immediately:
-   - Cease all use of the software
-   - Delete all copies of the software
-   - Destroy any associated documentation
+Contributors represent that they have the necessary rights and permissions to submit their contributions and grant the above license.
 
-4. Sections regarding intellectual property, warranties, liability, and 
-   this termination clause survive termination.
+Submission of a contribution does not grant the contributor any ownership of NXT:Scratch or any right to independently distribute modified versions of the software.
 
-================================================================================
+Nothing in this section transfers ownership of a contributor's original work unless separately agreed in writing.
 
-## GOVERNING LAW
 
-This license shall be governed by and construed in accordance with the laws 
-of Taiwan (Republic of China), without regard to its conflict of law provisions.
+4. DISCLAIMER OF WARRANTY AND LIMITATION OF LIABILITY
 
-Disputes arising from this license shall be subject to the exclusive 
-jurisdiction of the courts of Taiwan.
+4.1 DISCLAIMER OF WARRANTY
 
-================================================================================
+NXT:Scratch is provided "AS IS" and "AS AVAILABLE", without warranty of any kind, to the maximum extent permitted by applicable law.
 
-## TRADEMARK NOTICES
+The copyright holder makes no express or implied warranties, including but not limited to:
 
-**LEGO®** and **MINDSTORMS®** are registered trademarks of the LEGO Group, which 
-does not sponsor, authorize, or endorse this software.
+- Merchantability.
+- Fitness for a particular purpose.
+- Non-infringement.
+- Compatibility with all hardware configurations.
+- Uninterrupted or error-free operation.
+- Accuracy or reliability of software output.
+- Availability of future updates, maintenance, or technical support.
 
-**Scratch** is a trademark of the Massachusetts Institute of Technology (MIT), 
-which does not sponsor, authorize, or endorse this software.
+The copyright holder does not guarantee that the software will operate correctly on every system or hardware configuration.
 
-This software is independently developed and is not affiliated with or 
-endorsed by the LEGO Group or MIT Media Lab.
+Users are responsible for maintaining appropriate backups of their projects and other data.
 
-================================================================================
+4.2 LIMITATION OF LIABILITY
 
-## CONTACT INFORMATION
+To the maximum extent permitted by applicable law, the copyright holder shall not be liable for indirect, incidental, special, consequential, or punitive damages arising out of or in connection with the installation, use, or inability to use NXT:Scratch.
 
-For questions, permissions, or licensing inquiries:
+Such damages may include, without limitation:
 
-- **GitHub:** https://github.com/a10036gt
-- **Project:** https://github.com/a10036gt/nxt-scratch
+- Loss of data or projects.
+- Loss of profits or revenue.
+- Business interruption.
+- Hardware or software compatibility issues.
+- Losses resulting from reliance on software output.
 
-================================================================================
+Nothing in this Agreement shall exclude or limit any liability that cannot lawfully be excluded or limited under applicable law.
 
-## ENTIRE AGREEMENT
+Nothing in this section shall restrict any mandatory consumer protection rights or statutory remedies available to the user.
 
-This license constitutes the entire agreement between you and the copyright 
-holder regarding the software and supersedes all prior agreements and 
-understandings.
 
-================================================================================
+5. THIRD-PARTY COMPONENTS
 
-## ACKNOWLEDGMENT
+NXT:Scratch incorporates or invokes third-party open-source software components.
 
-BY USING THIS SOFTWARE, YOU ACKNOWLEDGE THAT YOU HAVE READ THIS LICENSE, 
-UNDERSTAND IT, AND AGREE TO BE BOUND BY ITS TERMS AND CONDITIONS.
+These components are subject to their respective licenses and are not relicensed under this Agreement.
 
-================================================================================
+The currently identified components include:
 
-**Version 1.1**  
-**Last Updated: October 22, 2025**
+Component: Scratch Blocks
+License: Apache License 2.0
+
+Component: NW.js
+License: MIT License
+
+Component: CodeMirror
+License: MIT License
+
+Component: NXC/NBC Compiler
+License: Mozilla Public License 1.1
+
+5.1 THIRD-PARTY LICENSE PRIORITY
+
+The terms of this Agreement apply only to the proprietary portions of NXT:Scratch.
+
+Third-party components are governed by their respective open-source licenses.
+
+In the event of any conflict between this Agreement and an applicable third-party license, the third-party license shall prevail with respect to the relevant component.
+
+Nothing in this Agreement shall be construed to restrict any rights granted by applicable third-party open-source licenses, including the rights to obtain, inspect, modify, and redistribute source code in accordance with those licenses.
+
+5.2 THIRD-PARTY SOURCE CODE AND NOTICES
+
+Applicable copyright notices, license texts, and required attribution notices for third-party components shall be provided with the software distribution or through the accompanying third-party notices documentation, as required by their respective licenses.
+
+The source code for NXC/NBC is available at:
+
+https://bricxcc.sourceforge.net/nbc/release/index.html
+
+NXC/NBC is used as an external executable without modification to its source code.
+
+Its distribution and use remain subject to the Mozilla Public License 1.1 and any other applicable licensing requirements.
+
+The copyright holder does not claim ownership of third-party open-source components.
+
+
+6. PRIVACY AND DATA COLLECTION
+
+6.1 NO PERSONAL DATA COLLECTION
+
+NXT:Scratch does not collect, request, transmit, or store users' personal data.
+
+The software does not implement:
+
+- User registration or account systems.
+- Personal information collection.
+- Telemetry or usage tracking.
+- Analytics or behavioral tracking.
+- Advertising trackers.
+- Background collection of personal information.
+
+NXT:Scratch does not require users to provide personal information to install or use the software.
+
+6.2 USER PRIVACY
+
+The copyright holder does not intentionally collect personal information through NXT:Scratch.
+
+Users can use the software without creating an account or submitting personal information to the project.
+
+This statement concerns the NXT:Scratch software itself and does not extend to independent third-party services, websites, download platforms, or services that users may access separately.
+
+Any such third-party services are subject to their own privacy policies and terms.
+
+
+7. CONTACT, DISTRIBUTION, AND SUPPORT
+
+Project Homepage:
+https://github.com/a10036gt/nxt-scratch
+
+GitHub Profile:
+https://github.com/a10036gt
+
+Bug Reports and Issues:
+Please use the official GitHub Issues page for technical support and bug reports.
+
+7.1 OFFICIAL DISTRIBUTION
+
+The GitHub repository contains project information, documentation, and issue tracking.
+
+The binary distribution of NXT:Scratch is proprietary software and is not open source.
+
+Official releases are published through the official project repository or other distribution channels explicitly authorized by the copyright holder.
+
+The copyright holder maintains control over official release builds and their distribution.
+
+7.2 SUPPORT AND MAINTENANCE
+
+NXT:Scratch is provided free of charge.
+
+The copyright holder is under no obligation to provide technical support, maintenance, compatibility updates, or future releases.
+
+The copyright holder reserves the right to modify, suspend, discontinue, or terminate development and distribution of the software at any time, subject to applicable law.
+
+
+8. GOVERNING LAW AND JURISDICTION
+
+This Agreement shall be governed by and interpreted in accordance with the laws of Taiwan (Republic of China), without regard to its conflict-of-law principles.
+
+However, this provision shall not deprive consumers of any mandatory consumer protection rights granted under the laws of their country of habitual residence, where such protections are applicable and cannot lawfully be waived.
+
+Nothing in this Agreement shall prevent a consumer from exercising any mandatory rights or remedies available under applicable law.
+
+
+9. EUROPEAN UNION CONSUMER RIGHTS AND STATUTORY EXCEPTIONS
+
+Nothing in this Agreement shall exclude, restrict, or waive any mandatory statutory rights granted to consumers under applicable European Union law or the national laws of EU Member States.
+
+In particular, this Agreement shall not restrict rights that cannot lawfully be excluded under Directive 2009/24/EC on the legal protection of computer programs, including:
+
+9.1 BACKUP COPIES
+
+The right to make a backup copy of a computer program where such a copy is necessary for its permitted use, as provided under Article 5(2), where applicable.
+
+9.2 OBSERVATION AND TESTING
+
+The right to observe, study, or test the functioning of the software to determine the ideas and principles underlying its elements, as provided under Article 5(3), where applicable.
+
+9.3 DECOMPILATION FOR INTEROPERABILITY
+
+The right to decompile the software where the conditions of Article 6 of Directive 2009/24/EC are satisfied, including where decompilation is indispensable to obtain information necessary to achieve interoperability between an independently created computer program and other programs.
+
+Such activities remain subject to the conditions and limitations established by applicable law.
+
+9.4 MANDATORY CONSUMER PROTECTION
+
+Nothing in this Agreement shall exclude or limit any mandatory warranty, conformity, liability, or consumer protection rights applicable to consumers residing in the European Union.
+
+Where any provision of this Agreement conflicts with mandatory statutory rights, the applicable mandatory legal provisions shall prevail to the extent of the conflict.
+
+
+10. GENERAL PROVISIONS
+
+10.1 SEVERABILITY
+
+If any provision of this Agreement is determined to be invalid, unlawful, or unenforceable under applicable law, that provision shall be limited or excluded only to the extent necessary.
+
+The remaining provisions shall continue in full force and effect, provided that the remaining Agreement can legally continue to operate.
+
+10.2 ENTIRE AGREEMENT
+
+This Agreement constitutes the entire agreement between the copyright holder and the user concerning the licensing and use of NXT:Scratch.
+
+It supersedes any prior agreements or understandings concerning the same subject matter, unless otherwise agreed in writing.
+
+10.3 NO IMPLIED RIGHTS
+
+No rights or licenses are granted by implication, estoppel, or otherwise, except for those expressly provided in this Agreement or required by applicable law.
+
+10.4 AMENDMENTS
+
+The copyright holder reserves the right to publish revised versions of this Agreement for future releases.
+
+Each official release shall identify the applicable license version.
+
+Unless otherwise expressly agreed, the terms applicable to an already granted license shall not be retroactively changed to the user's detriment without the user's consent, except where required by applicable law.
+
+
+ACKNOWLEDGMENT
+
+By selecting "I Agree" and proceeding with the installation or use of NXT:Scratch, you acknowledge that:
+
+- You have been given the opportunity to read and understand this License Agreement.
+- You agree to be bound by its terms and conditions.
+- You understand that NXT:Scratch is proprietary freeware and is not open-source software.
+- You understand that the software is provided free of charge and on an "AS-IS" basis, subject to applicable law.
+- You agree to use the software within the scope of the license granted under Section 3.
+- You understand that third-party open-source components remain governed by their respective licenses.
+
+If you do not agree to this Agreement, select "I Disagree" and do not install or use NXT:Scratch.
+
+
+NXT:Scratch
+Copyright (C) 2026 Anthony Hsu
+All rights reserved.
+
+Official Project:
+https://github.com/a10036gt/nxt-scratch
